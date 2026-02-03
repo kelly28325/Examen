@@ -1,0 +1,22 @@
+version: '3.8'
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: andesfin
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - ./init-db:/docker-entrypoint-initdb.d
+    ports:
+      - "5432:5432"
+  api:
+    image: node:18
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: node src/app.js
+    depends_on:
+      - db
+    ports:
+      - "3000:3000"
